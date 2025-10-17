@@ -13,9 +13,14 @@ export default function DashboardScreen() {
 
   const totalBalance = mockWallets.reduce((sum, wallet) => sum + wallet.currentBalance, 0);
   
-  const currentMonth = new Date().getMonth();
+  const now = new Date();
+  const currentMonth = now.getMonth();
+  const currentYear = now.getFullYear();
   const monthlyTransactions = mockTransactions.filter(
-    tx => new Date(tx.date).getMonth() === currentMonth
+    tx => {
+      const txDate = new Date(tx.date);
+      return txDate.getMonth() === currentMonth && txDate.getFullYear() === currentYear;
+    }
   );
   
   const monthlyIncome = monthlyTransactions
