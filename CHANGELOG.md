@@ -35,6 +35,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [2025-10-17] Updated package.json to use port 5000 for Expo server
 - [2025-10-17] Modified tab layout to use finance app navigation structure
 
+### Fixed
+- [2025-10-17] Fixed monthly income/expense calculation to include year filter, preventing data contamination from previous years
+
 ### Technical Details
 - **Stack:** React Native with Expo Router
 - **Navigation:** File-based routing with expo-router
