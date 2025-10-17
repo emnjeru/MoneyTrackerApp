@@ -1,0 +1,129 @@
+You are tasked with building a mobile-first finance tracking application with full PWA web application support. This project includes:
+
+✅ Requirements & Input Artifacts
+
+You must use the following four key artifacts as foundational inputs:
+
+Figma Design
+
+[Insert Figma link here]
+
+Use this as the definitive source for UI layout, component hierarchy, colors, typography, spacing, and navigation.
+
+Product Requirements Document
+
+File: Finance Tracker PRD version 5.pdf
+
+Action:
+
+Create a Markdown file (prd_reference.md) summarizing all functional and non-functional requirements from this PDF.
+
+Refer to this document consistently to implement the correct user flows, tiers, and feature phases.
+
+Database Schema Specification
+
+File: Finance Tracker Database Implementation.pdf
+
+Action:
+
+Create a Markdown file (db_reference.md) documenting all PostgreSQL, Redis, IndexedDB/SQLite, and ClickHouse definitions (tables, columns, views, stored procedures, constraints).
+
+Ensure the database layer fully conforms to this specification.
+
+Development Rules & Coding Standards
+
+File: Development Rules and Coding Standards.pdf
+
+Action:
+
+Create a Markdown file (rules_reference.md) to track and enforce best practices including:
+
+Secure coding (OWASP)
+
+Input sanitization
+
+Auth handling (JWT, OAuth2, MFA)
+
+Telemetry & observability tagging
+
+CI/CD practices (GitHub Actions, semantic versioning, rollback)
+
+Testing (unit, integration, E2E)
+
+Commenting and logging
+
+Modular and reusable architecture
+
+📲 Deliverables
+
+You must build:
+
+Mobile Application
+
+Mobile-first, offline-capable app per the Figma design
+
+Built using any modern, scalable tech stack that supports cross-platform deployment (React Native preferred)
+
+Progressive Web App (PWA)
+
+Web portal supporting dashboards, exports, admin tools, and collaboration
+
+PWA must support offline mode (IndexedDB), push notifications, and session sync
+
+API Backend
+
+REST/GraphQL gateway with service-based backend
+
+Fully decoupled services that follow the PRD and database architecture
+
+Change Log
+
+Create a CHANGELOG.md file
+
+Log every new feature, bug fix, refactor, and enhancement
+
+Include:
+
+Timestamp
+
+File(s) or module(s) changed
+
+Description of change
+
+Reason for change
+
+🔁 Ongoing Practices
+
+Tag Every Component & Function
+
+Include meaningful identifiers for observability and traceability
+
+Comment Every File and Section
+
+Use docstrings and inline comments per industry best practices
+
+Follow Coding Style Conventions
+
+Use Airbnb (JavaScript), PEP8 (Python), Google (Go), etc.
+
+Testing
+
+Include unit, integration, and E2E tests with preferred frameworks
+
+CI/CD
+
+Configure GitHub Actions with full lint/test/deploy pipeline
+
+⚠️ Critical Constraints
+
+Security must be built-in: All forms must sanitize input, rate limits must be active, auth flows must use secure token and header practices.
+
+Offline-first behavior: Local storage must sync safely using conflict resolution.
+
+Gamification & Habit Loops: Must be implemented per PRD (e.g., streaks, badges, goal triggers).
+
+Every generated module must log or tag itself for troubleshooting and rollback tracking.
+
+⏱ Workflow Tip
+
+Break features into incremental milestones based on the PRD Phased Roadmap. Log all updates in the changelog and update reference files if the scope changes.
