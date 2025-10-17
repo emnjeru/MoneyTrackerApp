@@ -1,80 +1,151 @@
-import { Image } from "expo-image";
-import { Platform, StyleSheet } from "react-native";
+import React from 'react';
+import { View, Text, StyleSheet, ScrollView, useColorScheme } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { Colors, Spacing, FontSizes, FontWeights } from '../../constants/Theme';
+import { mockWallets, mockTransactions } from '../../data/mockData';
+import WalletCard from '../../components/dashboard/WalletCard';
+import TransactionItem from '../../components/transactions/TransactionItem';
+import Card from '../../components/common/Card';
 
-import { HelloWave } from "@/components/HelloWave";
-import ParallaxScrollView from "@/components/ParallaxScrollView";
-import { ThemedText } from "@/components/ThemedText";
-import { ThemedView } from "@/components/ThemedView";
+export default function DashboardScreen() {
+  const colorScheme = useColorScheme();
+  const colors = colorScheme === 'dark' ? Colors.dark : Colors.light;
 
-export default function HomeScreen() {
+  const totalBalance = mockWallets.reduce((sum, wallet) => sum + wallet.currentBalance, 0);
+  
+  const currentMonth = new Date().getMonth();
+  const monthlyTransactions = mockTransactions.filter(
+    tx => new Date(tx.date).getMonth() === currentMonth
+  );
+  
+  const monthlyIncome = monthlyTransactions
+    .filter(tx => tx.amount > 0)
+    .reduce((sum, tx) => sum + tx.amount, 0);
+  
+  const monthlyExpenses = Math.abs(
+    monthlyTransactions
+      .filter(tx => tx.amount < 0)
+      .reduce((sum, tx) => sum + tx.amount, 0)
+  );
+
+  const recentTransactions = mockTransactions.slice(0, 5);
+
   return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: "#A1CEDC", dark: "#1D3D47" }}
-      headerImage={
-        <Image
-          source={require("@/assets/images/partial-react-logo.png")}
-          style={styles.reactLogo}
-        />
-      }
-    >
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Replit + Expo</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit{" "}
-          <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText>{" "}
-          to see changes. Press{" "}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: "cmd + d",
-              android: "cmd + m",
-              web: "F12",
-            })}
-          </ThemedText>{" "}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">
-            npm run reset-project
-          </ThemedText>{" "}
-          to get a fresh <ThemedText type="defaultSemiBold">app</ThemedText>{" "}
-          directory. This will move the current{" "}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{" "}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
+    <SafeAreaView style={[styles.container, { backgroundColor: colors.background }]} edges={['top']}>
+      <ScrollView contentContainerStyle={styles.scrollContent}>
+        <View style={styles.header}>
+          <View>
+            <Text style={[styles.greeting, { color: colors.textSecondary }]}>Welcome back</Text>
+            <Text style={[styles.title, { color: colors.text }]}>PesaCustodi</Text>
+          </View>
+        </View>
+
+        <Card style={styles.balanceCard}>
+          <Text style={[styles.balanceLabel, { color: colors.textSecondary }]}>Total Balance</Text>
+          <Text style={[styles.balanceAmount, { color: colors.text }]}>
+            KES {totalBalance.toLocaleString('en-US', { minimumFractionDigits: 2 })}
+          </Text>
+          <View style={styles.balanceRow}>
+            <View style={styles.balanceItem}>
+              <Text style={[styles.balanceItemLabel, { color: colors.textSecondary }]}>Income</Text>
+              <Text style={[styles.balanceItemAmount, { color: colors.income }]}>
+                +KES {monthlyIncome.toLocaleString('en-US', { minimumFractionDigits: 0 })}
+              </Text>
+            </View>
+            <View style={styles.balanceItem}>
+              <Text style={[styles.balanceItemLabel, { color: colors.textSecondary }]}>Expenses</Text>
+              <Text style={[styles.balanceItemAmount, { color: colors.expense }]}>
+                -KES {monthlyExpenses.toLocaleString('en-US', { minimumFractionDigits: 0 })}
+              </Text>
+            </View>
+          </View>
+        </Card>
+
+        <View style={styles.section}>
+          <Text style={[styles.sectionTitle, { color: colors.text }]}>Wallets</Text>
+          {mockWallets.map(wallet => (
+            <WalletCard key={wallet.id} wallet={wallet} />
+          ))}
+        </View>
+
+        <View style={styles.section}>
+          <Text style={[styles.sectionTitle, { color: colors.text }]}>Recent Transactions</Text>
+          <Card style={styles.transactionsCard}>
+            {recentTransactions.map((transaction, index) => (
+              <TransactionItem
+                key={transaction.id}
+                transaction={transaction}
+              />
+            ))}
+          </Card>
+        </View>
+      </ScrollView>
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 8,
+  container: {
+    flex: 1,
   },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
+  scrollContent: {
+    padding: Spacing.md,
   },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: "absolute",
+  header: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: Spacing.lg,
+  },
+  greeting: {
+    fontSize: FontSizes.sm,
+  },
+  title: {
+    fontSize: FontSizes.xxl,
+    fontWeight: FontWeights.bold,
+    marginTop: 4,
+  },
+  balanceCard: {
+    marginBottom: Spacing.lg,
+    padding: Spacing.lg,
+  },
+  balanceLabel: {
+    fontSize: FontSizes.sm,
+  },
+  balanceAmount: {
+    fontSize: FontSizes.xxxl,
+    fontWeight: FontWeights.bold,
+    marginTop: Spacing.xs,
+    marginBottom: Spacing.md,
+  },
+  balanceRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-around',
+    paddingTop: Spacing.md,
+    borderTopWidth: 1,
+    borderTopColor: '#e5e7eb',
+  },
+  balanceItem: {
+    alignItems: 'center',
+  },
+  balanceItemLabel: {
+    fontSize: FontSizes.sm,
+  },
+  balanceItemAmount: {
+    fontSize: FontSizes.lg,
+    fontWeight: FontWeights.semibold,
+    marginTop: 4,
+  },
+  section: {
+    marginBottom: Spacing.lg,
+  },
+  sectionTitle: {
+    fontSize: FontSizes.lg,
+    fontWeight: FontWeights.bold,
+    marginBottom: Spacing.md,
+  },
+  transactionsCard: {
+    padding: 0,
+    overflow: 'hidden',
   },
 });
